@@ -1,3 +1,16 @@
+/*
+ * SECURITY VULNERABILITY DETECTED: Mass Assignment
+ * Severity: HIGH
+ * Description: Registration allows setting admin flag via input, leading to privilege escalation.
+ * 
+ * Recommendation: Review and implement security best practices
+ * 
+ * Location: Lines 51
+ * 
+ * Action Required: Review and fix this vulnerability before deploying to production
+ * Scanner: SecuPostman AI Security Scanner
+ */
+
 import re
 import jsonschema
 import jwt
@@ -48,6 +61,8 @@ def get_by_username(username):
     else:
         return Response(error_message_helper("User not found"), 404, mimetype="application/json")
 
+    // ⚠️ SECURITY VULNERABILITY: Mass Assignment detected on next line
+    // TODO: Fix this security issue
 
 def register_user():
     request_data = request.get_json()
